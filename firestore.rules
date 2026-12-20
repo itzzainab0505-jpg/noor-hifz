@@ -1,0 +1,81 @@
+rules_version = '2';
+
+// NoorHifz · نور الحفظ — Production Cloud Firestore Security Rules
+// Deploy in Firebase Console -> Firestore Database -> Rules -> Publish.
+// Replace "YOUR_ADMIN_EMAIL@gmail.com" with your verified Google account email.
+// (For even stronger production security, use Firebase Admin SDK Custom Claims: request.auth.token.admin == true.)
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.admin == true
+          || request.auth.token.email == 'YOUR_ADMIN_EMAIL@gmail.com'
+        );
+    }
+
+    function validSummary(data) {
+      return data.keys().hasOnly([
+        'displayName',
+        'email',
+        'memorizedAyahs',
+        'completedSurahs',
+        'currentSurah',
+        'direction',
+        'streak',
+        'totalMinutes',
+        'dailyGoal',
+        'deadlineDate',
+        'onboardingComplete',
+        'lastActiveAt',
+        'joinedAt'
+      ])
+      && (!('memorizedAyahs' in data) || (data.memorizedAyahs is int && data.memorizedAyahs >= 0 && data.memorizedAyahs <= 6236))
+      && (!('completedSurahs' in data) || (data.completedSurahs is int && data.completedSurahs >= 0 && data.completedSurahs <= 114))
+      && (!('currentSurah' in data) || (data.currentSurah is int && data.currentSurah >= 1 && data.currentSurah <= 114))
+      && (!('direction' in data) || data.direction in ['asc', 'desc'])
+      && (!('streak' in data) || (data.streak is int && data.streak >= 0 && data.streak <= 10000))
+      && (!('totalMinutes' in data) || (data.totalMinutes is int && data.totalMinutes >= 0 && data.totalMinutes <= 1000000))
+      && (!('dailyGoal' in data) || (data.dailyGoal is int && data.dailyGoal >= 1 && data.dailyGoal <= 6236))
+      && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
+      && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+      && (!('deadlineDate' in data) || (data.deadlineDate is string && data.deadlineDate.size() <= 20));
+    }
+
+    // Per-user progress summary (readable by owner and verified admin only)
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isOwner(userId)
+        && validSummary(request.resource.data)
+        && (!('email' in request.resource.data) || request.resource.data.email == request.auth.token.email);
+      allow delete: if isOwner(userId);
+
+      // Private full Hifz state (memorized map, notes, daily logs) — owner read/write only
+      match /hifz/{docId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && docId == 'state'
+          && request.resource.data is map
+          && request.resource.data.keys().size() <= 30;
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // Default deny everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
