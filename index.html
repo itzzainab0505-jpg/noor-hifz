@@ -9,7 +9,7 @@
   <meta name="description" content="A serene, focused Quran memorization (Hifz) workspace featuring Uthmani script, ayah-by-ayah audio looping, hide-and-reveal recall testing, Sabaq/Sabqi/Manzil tracking, and Juz progress." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -516,8 +516,8 @@
           <div class="page-header">
             <div>
               <div class="eyebrow" id="todayDateLabel">Today's Routine</div>
-              <h1 class="page-title">Sabaq · Sabqi · Manzil</h1>
-              <p class="page-subtitle">Follow the timeless three-tier Hifz method: learn fresh, strengthen the recent, preserve the old.</p>
+              <h1 class="page-title">Al-Hifz · Al-Muraja'ah <span class="brand-arabic" lang="ar" style="font-size:22px;margin-left:6px;">الحفظ والمراجعة</span></h1>
+              <p class="page-subtitle">Follow the classical Arabic three-tier Hifz method: memorize new ayahs, review the recent, and preserve the old.</p>
             </div>
             <button class="btn-primary-sm" id="openAddPlanBtn">+ Add Revision</button>
           </div>
@@ -567,10 +567,10 @@
             <div class="ssm-column">
               <div class="ssm-head sabaq">
                 <div>
-                  <h2>Sabaq</h2>
-                  <span class="ssm-arabic" lang="ar">السبق</span>
+                  <h2>New Hifz</h2>
+                  <span class="ssm-arabic" lang="ar">الحفظ الجديد</span>
                 </div>
-                <p>New lesson to memorize today</p>
+                <p>Daily new portion to memorize (Sabaq)</p>
               </div>
               <div class="ssm-list" id="sabaqList"></div>
             </div>
@@ -578,10 +578,10 @@
             <div class="ssm-column">
               <div class="ssm-head sabqi">
                 <div>
-                  <h2>Sabqi</h2>
-                  <span class="ssm-arabic" lang="ar">السبقي</span>
+                  <h2>Recent Review</h2>
+                  <span class="ssm-arabic" lang="ar">المراجعة القريبة</span>
                 </div>
-                <p>Recent revision (last 7 days)</p>
+                <p>Recent revision · last 7 days (Sabqi)</p>
               </div>
               <div class="ssm-list" id="sabqiList"></div>
             </div>
@@ -589,10 +589,10 @@
             <div class="ssm-column">
               <div class="ssm-head manzil">
                 <div>
-                  <h2>Manzil</h2>
-                  <span class="ssm-arabic" lang="ar">المنزل</span>
+                  <h2>Long-Term Review</h2>
+                  <span class="ssm-arabic" lang="ar">المراجعة البعيدة</span>
                 </div>
-                <p>Long-term retention rotation</p>
+                <p>Older revision rotation (Manzil)</p>
               </div>
               <div class="ssm-list" id="manzilList"></div>
             </div>
