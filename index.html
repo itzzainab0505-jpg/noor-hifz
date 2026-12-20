@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://lh3.googleusercontent.com https://*.googleusercontent.com data: blob:; media-src 'self' https://cdn.islamic.network https://everyayah.com; connect-src 'self' https://api.alquran.cloud https://cdn.islamic.network https://generativelanguage.googleapis.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self';" />
+  <title>NoorHifz · نور الحفظ — Quran Memorization Companion</title>
+  <meta name="description" content="A serene, focused Quran memorization (Hifz) workspace featuring Uthmani script, ayah-by-ayah audio looping, hide-and-reveal recall testing, Sabaq/Sabqi/Manzil tracking, and Juz progress." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-header" aria-label="Mobile Navigation">
+      <button class="icon-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+      </button>
+      <button type="button" class="brand-compact" data-go-home aria-label="Go to NoorHifz Home" title="Go to Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <rect x="7" y="7" width="18" height="18" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="7" y="7" width="18" height="18" rx="1.5" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="16" cy="16" r="3" fill="currentColor" opacity="0.85"/>
+          </svg>
+        </span>
+        <span class="brand-name">NoorHifz</span>
+      </button>
+      <button class="icon-btn theme-toggle-btn" aria-label="Toggle day/night theme" title="Toggle theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </header>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <button type="button" class="sidebar-brand" data-go-home aria-label="Go to NoorHifz Home" title="Go to Home">
+        <div class="brand-mark-lg" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect x="7" y="7" width="18" height="18" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="7" y="7" width="18" height="18" rx="1.5" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="3.2" fill="var(--gold)"/>
+          </svg>
+        </div>
+        <div class="brand-text-col">
+          <div class="brand-title">NoorHifz</div>
+          <div class="brand-arabic" lang="ar">نور الحفظ</div>
+        </div>
+      </button>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="memorize">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Memorize</span>
+        </button>
+        <button class="nav-item" data-view="sabaq">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26A7 7 0 0 0 12 2z"/><line x1="9" y1="22" x2="15" y2="22"/></svg>
+          <span>Sabaq Coach</span>
+        </button>
+        <button class="nav-item" data-view="plan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+          <span>Daily Plan</span>
+          <span class="nav-badge" id="planPendingBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="progress">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Progress</span>
+        </button>
+        <button class="nav-item" data-view="planner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Hifz Planner</span>
+        </button>
+        <button class="nav-item" data-view="deadline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="12" cy="15" r="2.2"/></svg>
+          <span>Due Date</span>
+        </button>
+        <button class="nav-item" data-view="bookmarks">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span>Bookmarks</span>
+          <span class="nav-badge muted" id="bookmarkCountBadge" hidden>0</span>
+        </button>
+        <button class="nav-item nav-item-admin" id="adminNavBtn" data-view="admin" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Admin</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="google-auth-btn" id="openAuthBtn" title="Sign in with Google to sync progress">
+          <span class="google-avatar" id="sidebarAvatar" hidden></span>
+          <svg class="google-g-icon" id="sidebarGoogleIcon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span class="google-btn-text">
+            <strong id="sidebarAuthLabel">Sign in with Google</strong>
+            <span id="sidebarSyncStatus">Saved locally</span>
+          </span>
+        </button>
+
+        <div class="daily-goal-card">
+          <div class="daily-goal-top">
+            <span class="daily-goal-label">Daily Goal</span>
+            <span class="streak-pill" id="sidebarStreak" title="Consecutive days practiced">🔥 0d</span>
+          </div>
+          <div class="daily-goal-value">
+            <strong id="sidebarTodayCount">0</strong>
+            <span>/ <span id="sidebarGoalTarget">5</span> ayahs</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarGoalFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button class="icon-btn-text theme-toggle-btn" title="Switch Day / Night Theme">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span class="theme-label">Night Mode</span>
+          </button>
+          <button class="icon-btn" id="settingsBtn" title="Backup & Shortcuts" aria-label="Settings and backup">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+
+        <button type="button" class="sidebar-legal-link" id="openLegalBtn" title="View copyright, ownership & attributions">
+          © 2026 NoorHifz · All Rights Reserved
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+
+      <!-- VIEW: HOME DASHBOARD -->
+      <section class="view" id="view-home" aria-label="NoorHifz Home">
+        <div class="page-container">
+          <div class="card home-hero">
+            <div class="banner-ornament home-ornament" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <rect x="24" y="24" width="72" height="72" stroke="currentColor" stroke-width="0.8"/>
+                <rect x="24" y="24" width="72" height="72" transform="rotate(45 60 60)" stroke="currentColor" stroke-width="0.8"/>
+                <circle cx="60" cy="60" r="22" stroke="currentColor" stroke-width="0.8"/>
+              </svg>
+            </div>
+            <div class="home-hero-content">
+              <div class="eyebrow" id="homeDateLabel">Assalamu alaikum</div>
+              <h1 class="home-title">Welcome to NoorHifz <span class="home-arabic" lang="ar">نور الحفظ</span></h1>
+              <p class="home-subtitle" id="homeResumeText">Your calm, organized Quran memorization workspace. Pick up right where you left off.</p>
+              <div class="home-hero-actions">
+                <button type="button" class="btn-primary-sm" data-home-go="sabaq">Continue Sabaq Coach →</button>
+                <button type="button" class="btn-outline-sm" data-home-go="memorize">Open Memorize Studio</button>
+                <button type="button" class="btn-subtle" id="homeEditSetupBtn">Edit Finished Surahs</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid home-kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Today's Goal</span>
+              <div class="kpi-value" id="homeTodayValue">0 / 5</div>
+              <div class="kpi-sub" id="homeTodaySub">5 ayahs left today</div>
+              <div class="progress-track"><div class="progress-fill" id="homeTodayBar" style="width: 0%"></div></div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Current Streak</span>
+              <div class="kpi-value" id="homeStreakValue">0d</div>
+              <div class="kpi-sub" id="homeMinutesSub">0 min logged today</div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Quran Progress</span>
+              <div class="kpi-value" id="homeTotalPct">0.0%</div>
+              <div class="kpi-sub" id="homeTotalSub">0 / 6,236 · 0 / 114 surahs</div>
+              <div class="progress-track"><div class="progress-fill" id="homeTotalBar" style="width: 0%"></div></div>
+            </div>
+            <button type="button" class="card kpi-card home-kpi-btn" data-home-go="deadline">
+              <span class="kpi-label">Due Date Target</span>
+              <div class="kpi-value" id="homeDueValue">Not set</div>
+              <div class="kpi-sub" id="homeDueSub">Click to set your Khatam date →</div>
+            </button>
+          </div>
+
+          <div class="home-section-head">
+            <h2>Explore Your Workspace</h2>
+            <span class="muted-text" id="homeDirectionBadge">Order: Front (1 → 114)</span>
+          </div>
+
+          <div class="home-hub-grid">
+            <button type="button" class="home-hub-card" data-home-go="memorize">
+              <div class="hub-icon emerald">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <strong>Memorize Studio</strong>
+                  <span class="hub-pill" id="hubMemorizeMeta">Surah 1</span>
+                </div>
+                <p>Read all 114 surahs with Uthmani script, hide/reveal testing, and audio looping.</p>
+              </div>
+            </button>
+
+            <button type="button" class="home-hub-card" data-home-go="sabaq">
+              <div class="hub-icon gold">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26A7 7 0 0 0 12 2z"/><line x1="9" y1="22" x2="15" y2="22"/></svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <strong>Sabaq Coach</strong>
+                  <span class="hub-pill" id="hubSabaqMeta">5 left</span>
+                </div>
+                <p>Guided 4-step memorization flow with tap-to-count reps and My AI doubt helper.</p>
+              </div>
+            </button>
+
+            <button type="button" class="home-hub-card" data-home-go="plan">
+              <div class="hub-icon emerald">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <strong>Daily Plan</strong>
+                  <span class="hub-pill" id="hubPlanMeta">0 left</span>
+                </div>
+                <p>Classic Sabaq · Sabqi · Manzil routine with confidence ratings and focus timer.</p>
+              </div>
+            </button>
+
+            <button type="button" class="home-hub-card" data-home-go="progress">
+              <div class="hub-icon blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <strong>Progress & 30 Juz</strong>
+                  <span class="hub-pill" id="hubProgressMeta">0 surahs</span>
+                </div>
+                <p>Track all 30 Juz, 114 surahs, weekly activity bars, and total memorized ayahs.</p>
+              </div>
+            </button>
+
+            <button type="button" class="home-hub-card" data-home-go="deadline">
+              <div class="hub-icon gold">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <strong>Due Date Goal</strong>
+                  <span class="hub-pill" id="hubDeadlineMeta">Set date</span>
+                </div>
+                <p>Enter your target Khatam date to see exact daily ayahs and surah milestones.</p>
+              </div>
+            </button>
+
+            <button type="button" class="home-hub-card" data-home-go="bookmarks">
+              <div class="hub-icon blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top">
+                  <strong>Bookmarks & Notes</strong>
+                  <span class="hub-pill" id="hubBookmarksMeta">0 saved</span>
+                </div>
+                <p>Keep mutashabihat, tajweed reminders, and personal reflections in one place.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="home-quick-row">
+            <span class="muted-text">Quick tools:</span>
+            <button type="button" class="quick-chip" data-home-go="planner">Hifz Pace Planner</button>
+            <button type="button" class="quick-chip" id="homeOpenAccountBtn">Google Sign-In & Sync</button>
+            <button type="button" class="quick-chip" id="homeOpenLegalBtn">Copyright & Attribution</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: MEMORIZE STUDIO -->
+      <section class="view active" id="view-memorize" aria-label="Memorize Studio">
+        <div class="studio-toolbar">
+          <div class="toolbar-left">
+            <button class="surah-picker-btn" id="openSurahPickerBtn" aria-label="Select Surah">
+              <span class="surah-num-pill" id="toolbarSurahNum">1</span>
+              <span class="surah-picker-names">
+                <strong id="toolbarSurahEn">Al-Faatiha</strong>
+                <span id="toolbarSurahMeta">The Opening · 7 Ayahs</span>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+
+            <div class="range-control" title="Focus on a specific ayah range">
+              <label for="rangeFrom">Ayah</label>
+              <input type="number" id="rangeFrom" min="1" max="7" value="1" aria-label="From ayah" />
+              <span class="range-dash">–</span>
+              <input type="number" id="rangeTo" min="1" max="7" value="7" aria-label="To ayah" />
+            </div>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="segmented-control" role="group" aria-label="Recall test mode">
+              <button class="seg-btn active" data-mode="full" title="Show full text">Full</button>
+              <button class="seg-btn" data-mode="first" title="Show only first word">1st Word</button>
+              <button class="seg-btn" data-mode="blanks" title="Hide alternate words">Blanks</button>
+              <button class="seg-btn" data-mode="hidden" title="Hide entire ayah for recall testing">Hide All</button>
+            </div>
+
+            <div class="popover-anchor">
+              <button class="btn-subtle" id="displayMenuBtn" aria-expanded="false" aria-controls="displayPopover">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+                <span>Display</span>
+              </button>
+              <div class="popover" id="displayPopover" hidden>
+                <div class="popover-row">
+                  <label for="fontSizeRange">Arabic Size</label>
+                  <input type="range" id="fontSizeRange" min="24" max="50" step="2" value="34" />
+                </div>
+                <div class="popover-row">
+                  <label for="repTargetSelect">Rep Target</label>
+                  <select id="repTargetSelect">
+                    <option value="3">3× per ayah</option>
+                    <option value="5">5× per ayah</option>
+                    <option value="7" selected>7× per ayah</option>
+                    <option value="10">10× per ayah</option>
+                    <option value="20">20× per ayah</option>
+                  </select>
+                </div>
+                <label class="toggle-row">
+                  <span>English Translation</span>
+                  <input type="checkbox" id="toggleTranslation" checked />
+                </label>
+                <label class="toggle-row">
+                  <span>Transliteration</span>
+                  <input type="checkbox" id="toggleTransliteration" />
+                </label>
+                <label class="toggle-row">
+                  <span>Arabic Numerals (١٢٣)</span>
+                  <input type="checkbox" id="toggleArabicNums" checked />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Hifz Shortcuts -->
+        <div class="quick-surah-strip" id="quickSurahStrip" aria-label="Popular Hifz Surahs"></div>
+
+        <!-- Reading & Memorization Canvas -->
+        <div class="mushaf-container">
+          <div class="surah-banner" id="surahBanner">
+            <div class="banner-ornament" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <rect x="24" y="24" width="72" height="72" stroke="currentColor" stroke-width="0.8"/>
+                <rect x="24" y="24" width="72" height="72" transform="rotate(45 60 60)" stroke="currentColor" stroke-width="0.8"/>
+                <circle cx="60" cy="60" r="22" stroke="currentColor" stroke-width="0.8"/>
+              </svg>
+            </div>
+            <div class="banner-top-meta">
+              <span id="bannerType">Meccan</span>
+              <span class="dot-sep">·</span>
+              <span id="bannerAyahCount">7 Ayahs</span>
+              <span class="dot-sep">·</span>
+              <span id="bannerJuzInfo">Juz 1</span>
+            </div>
+            <h1 class="banner-arabic" id="bannerArabic" lang="ar">سُورَةُ ٱلْفَاتِحَةِ</h1>
+            <div class="banner-sub">
+              <strong id="bannerEnglish">Al-Faatiha</strong>
+              <span id="bannerMeaning">The Opening</span>
+            </div>
+            <div class="banner-progress-row">
+              <div class="progress-track banner-track">
+                <div class="progress-fill" id="bannerProgressFill" style="width: 0%"></div>
+              </div>
+              <span class="banner-progress-text" id="bannerProgressText">0 / 7 memorized</span>
+            </div>
+            <div class="banner-actions">
+              <button class="btn-outline-sm" id="markRangeBtn">Mark Range Memorized</button>
+              <button class="btn-outline-sm" id="addToSabaqBtn">Set as Today's Sabaq</button>
+              <button class="btn-outline-sm" id="playRangeTopBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Listen & Loop
+              </button>
+            </div>
+          </div>
+
+          <div class="bismillah-block" id="bismillahBlock" lang="ar" hidden>
+            بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+          </div>
+
+          <div class="mode-hint" id="modeHint" hidden></div>
+
+          <div class="ayah-list" id="ayahList" aria-live="polite">
+            <div class="loading-state">Loading verses…</div>
+          </div>
+
+          <div class="surah-nav-footer">
+            <button class="btn-subtle" id="prevSurahBtn">← Previous Surah</button>
+            <button class="btn-primary-sm" id="completeSessionBtn">Finish Session</button>
+            <button class="btn-subtle" id="nextSurahBtn">Next Surah →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: SABAQ COACH (GUIDED DAILY PRACTICE) -->
+      <section class="view" id="view-sabaq" aria-label="Sabaq Practice Coach">
+        <div class="page-container sabaq-coach-container">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Guided Daily Practice</div>
+              <h1 class="page-title">Sabaq Coach</h1>
+              <p class="page-subtitle">Walk through each ayah step-by-step — listen, repeat, test recall, and connect — until today's daily goal is done.</p>
+            </div>
+            <div class="coach-header-actions">
+              <select id="sabaqSurahSelect" aria-label="Choose Sabaq surah"></select>
+              <button type="button" class="btn-primary-sm" id="sabaqJumpAiBtn">Ask My AI</button>
+              <button class="btn-outline-sm" id="sabaqOpenStudioBtn">Full Studio →</button>
+            </div>
+          </div>
+
+          <div class="card coach-goal-card">
+            <div class="coach-goal-top">
+              <div>
+                <span class="card-kicker">Today's Goal Progress</span>
+                <div class="coach-goal-heading">
+                  <strong id="coachDoneToday">0</strong>
+                  <span>/ <span id="coachGoalTotal">5</span> ayahs</span>
+                  <span class="coach-remaining-pill" id="coachRemainingPill">5 left today</span>
+                </div>
+              </div>
+              <div class="coach-goal-controls">
+                <label class="inline-control">
+                  <span>Start Ayah</span>
+                  <input type="number" id="sabaqStartAyahInput" min="1" value="1" />
+                </label>
+                <label class="inline-control">
+                  <span>Reps</span>
+                  <select id="sabaqRepTargetSelect">
+                    <option value="3">3×</option>
+                    <option value="5">5×</option>
+                    <option value="7" selected>7×</option>
+                    <option value="10">10×</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="progress-track lg">
+              <div class="progress-fill" id="coachGoalBar" style="width: 0%"></div>
+            </div>
+            <div class="coach-queue-strip" id="coachQueueStrip" aria-label="Today's Sabaq ayah queue"></div>
+          </div>
+
+          <div class="card coach-stage-card" id="coachStageCard">
+            <div class="loading-state">Preparing your Sabaq session…</div>
+          </div>
+
+          <!-- MY AI DOUBT HELPER -->
+          <div class="card coach-ai-card" id="coachAiCard" aria-label="My AI Hifz Helper">
+            <div class="coach-ai-head">
+              <div class="coach-ai-title">
+                <span class="ai-spark-badge" aria-hidden="true">✦</span>
+                <div>
+                  <div class="ai-heading-row">
+                    <h2>My AI · Hifz Helper</h2>
+                    <span class="ai-mode-badge" id="aiModeBadge">Built-in Helper</span>
+                  </div>
+                  <p class="ai-context-label" id="aiContextLabel">Ask any doubt about your current Sabaq ayah</p>
+                </div>
+              </div>
+              <div class="coach-ai-head-actions">
+                <button type="button" class="btn-outline-sm" id="toggleAiKeyBtn">Connect Gemini Key</button>
+                <button type="button" class="btn-subtle" id="clearAiChatBtn">Clear</button>
+              </div>
+            </div>
+
+            <div class="ai-key-drawer" id="aiKeyDrawer" hidden>
+              <p class="muted-text" style="margin:0 0 8px;">Paste your own free <strong>Gemini API key</strong> (from <code>aistudio.google.com/apikey</code>) to enable full conversational AI answers. Your key is stored only in your browser.</p>
+              <div class="ai-key-row">
+                <input type="password" id="geminiApiKeyInput" placeholder="AIza…" autocomplete="off" aria-label="Gemini API key" />
+                <select id="geminiModelSelect" aria-label="Gemini model">
+                  <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                </select>
+                <button type="button" class="btn-primary-sm" id="saveAiKeyBtn">Save Key</button>
+                <button type="button" class="btn-danger-ghost" id="removeAiKeyBtn">Remove</button>
+              </div>
+            </div>
+
+            <div class="ai-chips" role="group" aria-label="Quick doubts">
+              <button type="button" class="quick-chip" data-ai-prompt="Give me a practical memory tip to memorize this ayah quickly.">Memory tip</button>
+              <button type="button" class="quick-chip" data-ai-prompt="Explain the meaning and message of this ayah simply.">Explain this ayah</button>
+              <button type="button" class="quick-chip" data-ai-prompt="Break down the Arabic words of this ayah one by one to help me memorize.">Word breakdown</button>
+              <button type="button" class="quick-chip" data-ai-prompt="How can I link (rabt) this ayah smoothly with the previous ayah?">Link with prev ayah</button>
+              <button type="button" class="quick-chip" data-ai-prompt="How should I practice my current step in Sabaq Coach?">Step practice tip</button>
+            </div>
+
+            <div class="ai-messages" id="coachAiMessages" aria-live="polite"></div>
+
+            <form class="ai-input-bar" id="coachAiForm">
+              <input type="text" id="coachAiInput" placeholder="Ask a doubt about this ayah, meaning, linking, or memorization…" autocomplete="off" />
+              <button type="submit" class="btn-primary-sm" id="coachAiSendBtn">Ask</button>
+            </form>
+
+            <p class="ai-disclaimer">Study helper for memorization & meaning. Always verify exact tajweed, pronunciation (makharij), and religious rulings with a qualified Quran teacher.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: DAILY PLAN (SABAQ · SABQI · MANZIL) -->
+      <section class="view" id="view-plan" aria-label="Daily Hifz Plan">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow" id="todayDateLabel">Today's Routine</div>
+              <h1 class="page-title">Sabaq · Sabqi · Manzil</h1>
+              <p class="page-subtitle">Follow the timeless three-tier Hifz method: learn fresh, strengthen the recent, preserve the old.</p>
+            </div>
+            <button class="btn-primary-sm" id="openAddPlanBtn">+ Add Revision</button>
+          </div>
+
+          <div class="plan-top-grid">
+            <div class="card timer-card">
+              <div class="timer-header">
+                <span class="card-kicker">Focus Timer</span>
+                <div class="timer-presets">
+                  <button class="chip-btn" data-mins="15">15m</button>
+                  <button class="chip-btn active" data-mins="25">25m</button>
+                  <button class="chip-btn" data-mins="45">45m</button>
+                </div>
+              </div>
+              <div class="timer-display" id="timerDisplay">25:00</div>
+              <div class="timer-controls">
+                <button class="btn-primary-sm" id="timerStartBtn">Start Session</button>
+                <button class="btn-subtle" id="timerResetBtn">Reset</button>
+              </div>
+              <div class="timer-foot">Logged today: <strong id="todayMinutesLabel">0 min</strong></div>
+            </div>
+
+            <div class="card summary-card">
+              <div class="card-kicker">Today's Progress</div>
+              <div class="summary-stats">
+                <div class="mini-stat">
+                  <div class="mini-stat-value" id="planTodayAyahs">0 / 5</div>
+                  <div class="mini-stat-label">Ayahs Memorized</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-value" id="planTodayDone">0 / 0</div>
+                  <div class="mini-stat-label">Tasks Complete</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-value" id="planStreakValue">0 days</div>
+                  <div class="mini-stat-label">Current Streak</div>
+                </div>
+              </div>
+              <div class="progress-track lg">
+                <div class="progress-fill" id="planDailyBar" style="width: 0%"></div>
+              </div>
+              <p class="summary-tip" id="planMotivation">Even three steady ayahs recited daily build a lifetime of Quran.</p>
+            </div>
+          </div>
+
+          <div class="ssm-grid">
+            <div class="ssm-column">
+              <div class="ssm-head sabaq">
+                <div>
+                  <h2>Sabaq</h2>
+                  <span class="ssm-arabic" lang="ar">السبق</span>
+                </div>
+                <p>New lesson to memorize today</p>
+              </div>
+              <div class="ssm-list" id="sabaqList"></div>
+            </div>
+
+            <div class="ssm-column">
+              <div class="ssm-head sabqi">
+                <div>
+                  <h2>Sabqi</h2>
+                  <span class="ssm-arabic" lang="ar">السبقي</span>
+                </div>
+                <p>Recent revision (last 7 days)</p>
+              </div>
+              <div class="ssm-list" id="sabqiList"></div>
+            </div>
+
+            <div class="ssm-column">
+              <div class="ssm-head manzil">
+                <div>
+                  <h2>Manzil</h2>
+                  <span class="ssm-arabic" lang="ar">المنزل</span>
+                </div>
+                <p>Long-term retention rotation</p>
+              </div>
+              <div class="ssm-list" id="manzilList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: PROGRESS & JUZ MAP -->
+      <section class="view" id="view-progress" aria-label="Progress and Juz Map">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Your Journey</div>
+              <h1 class="page-title">Progress & 30-Juz Map</h1>
+              <p class="page-subtitle">Track every ayah out of 6,236 and visualize your steady progress across the Mushaf.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Ayahs Memorized</span>
+              <div class="kpi-value" id="kpiAyahs">0</div>
+              <div class="kpi-sub">of 6,236 (<span id="kpiPercent">0.0%</span>)</div>
+              <div class="progress-track"><div class="progress-fill" id="kpiBar" style="width: 0%"></div></div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Surahs Completed</span>
+              <div class="kpi-value" id="kpiSurahs">0</div>
+              <div class="kpi-sub">of 114 surahs</div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Current Streak</span>
+              <div class="kpi-value" id="kpiStreak">0</div>
+              <div class="kpi-sub">consecutive days</div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Total Practice</span>
+              <div class="kpi-value" id="kpiMinutes">0m</div>
+              <div class="kpi-sub"><span id="kpiSessions">0</span> sessions logged</div>
+            </div>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-card-head">
+              <h2>Last 7 Days</h2>
+              <span class="muted-text">Ayahs memorized or reviewed</span>
+            </div>
+            <div class="activity-chart" id="activityChart"></div>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-card-head">
+              <h2>30 Juz Overview</h2>
+              <span class="muted-text">Select any Juz to open in Memorize Studio</span>
+            </div>
+            <div class="juz-grid" id="juzGrid"></div>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-card-head wrap">
+              <h2>All 114 Surahs</h2>
+              <div class="filter-bar">
+                <input type="search" id="progressSearch" placeholder="Search surah…" aria-label="Search surahs" />
+                <div class="segmented-control sm" id="progressFilter">
+                  <button class="seg-btn active" data-filter="all">All</button>
+                  <button class="seg-btn" data-filter="in_progress">In Progress</button>
+                  <button class="seg-btn" data-filter="completed">Completed</button>
+                  <button class="seg-btn" data-filter="not_started">Not Started</button>
+                </div>
+              </div>
+            </div>
+            <div class="surah-progress-grid" id="surahProgressGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: HIFZ PLANNER -->
+      <section class="view" id="view-planner" aria-label="Hifz Goal Planner">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Pace Calculator</div>
+              <h1 class="page-title">Hifz Goal Planner</h1>
+              <p class="page-subtitle">Find a sustainable daily rhythm that protects both new memorization and long-term revision.</p>
+            </div>
+          </div>
+
+          <div class="planner-grid">
+            <div class="card planner-controls">
+              <div class="field-group">
+                <label for="plannerGoalSelect">Target Scope</label>
+                <select id="plannerGoalSelect">
+                  <option value="juz30">Juz 'Amma (Surah 78–114 · 564 ayahs)</option>
+                  <option value="last3">Last 3 Juz (Juz 28–30 · 950 ayahs)</option>
+                  <option value="remaining">Full Quran (remaining ayahs)</option>
+                  <option value="full">Full Quran (all 6,236 ayahs)</option>
+                  <option value="mulk">Surah Al-Mulk (30 ayahs)</option>
+                  <option value="kahf">Surah Al-Kahf (110 ayahs)</option>
+                  <option value="yasin">Surah Ya-Sin (83 ayahs)</option>
+                  <option value="baqarah">Surah Al-Baqarah (286 ayahs)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label for="plannerPaceRange">Daily New Ayahs (Sabaq)</label>
+                  <strong id="plannerPaceVal">5 ayahs/day</strong>
+                </div>
+                <input type="range" id="plannerPaceRange" min="1" max="30" value="5" />
+                <div class="range-hints"><span>Gentle (1)</span><span>Steady (5)</span><span>Dedicated (15)</span><span>Intensive (30)</span></div>
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label for="plannerDaysRange">Study Days per Week</label>
+                  <strong id="plannerDaysVal">6 days/week</strong>
+                </div>
+                <input type="range" id="plannerDaysRange" min="3" max="7" value="6" />
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label for="plannerMinsRange">Minutes per New Ayah</label>
+                  <strong id="plannerMinsVal">4 min</strong>
+                </div>
+                <input type="range" id="plannerMinsRange" min="2" max="10" value="4" />
+              </div>
+
+              <button class="btn-primary-sm full-width" id="applyGoalBtn">Apply as My Daily Goal</button>
+            </div>
+
+            <div class="card planner-result">
+              <div class="card-kicker">Estimated Completion</div>
+              <div class="planner-date" id="plannerDate">—</div>
+              <div class="planner-duration" id="plannerDuration">—</div>
+
+              <div class="planner-breakdown">
+                <div class="breakdown-row">
+                  <span>Ayahs to memorize</span>
+                  <strong id="plannerAyahsCount">0</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Study sessions needed</span>
+                  <strong id="plannerSessionsCount">0</strong>
+                </div>
+                <div class="breakdown-row">
+                  <span>Estimated daily time</span>
+                  <strong id="plannerDailyTime">0 min</strong>
+                </div>
+              </div>
+
+              <div class="split-box">
+                <div class="split-title">Recommended Daily Balance</div>
+                <div class="split-bars">
+                  <div class="split-item">
+                    <span class="dot sabaq-dot"></span>
+                    <span>Sabaq (New)</span>
+                    <strong id="splitSabaq">20 min</strong>
+                  </div>
+                  <div class="split-item">
+                    <span class="dot sabqi-dot"></span>
+                    <span>Sabqi (Recent)</span>
+                    <strong id="splitSabqi">15 min</strong>
+                  </div>
+                  <div class="split-item">
+                    <span class="dot manzil-dot"></span>
+                    <span>Manzil (Old)</span>
+                    <strong id="splitManzil">25 min</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: DUE DATE CALCULATOR -->
+      <section class="view" id="view-deadline" aria-label="Quran Completion Due Date">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Reverse Calculator</div>
+              <h1 class="page-title">Quran Due Date Goal</h1>
+              <p class="page-subtitle">Calculated from your finished surahs, learning direction, and starting surah.</p>
+            </div>
+            <button type="button" class="btn-outline-sm" id="deadlineEditSetupBtn">Edit Setup</button>
+          </div>
+
+          <div class="card deadline-setup-summary" id="deadlineSetupSummary">
+            <div class="setup-pill-group">
+              <div class="setup-stat">
+                <span class="setup-stat-label">Already Finished</span>
+                <strong id="deadlineFinishedSurahs">0 surahs · 0 ayahs</strong>
+              </div>
+              <div class="setup-stat">
+                <span class="setup-stat-label">Learning Order</span>
+                <strong id="deadlineDirectionLabel">Front (1 → 114)</strong>
+              </div>
+              <div class="setup-stat">
+                <span class="setup-stat-label">Starting From</span>
+                <strong id="deadlineStartSurahLabel">1. Al-Faatiha</strong>
+              </div>
+              <div class="setup-stat">
+                <span class="setup-stat-label">Remaining in Quran</span>
+                <strong id="deadlineQuranLeftLabel">6,236 ayahs</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="deadline-grid">
+            <div class="card deadline-inputs">
+              <div class="field-group">
+                <label for="deadlineDateInput">What is your due date to finish learning the Quran?</label>
+                <input type="date" id="deadlineDateInput" class="date-input-lg" />
+                <div class="preset-row" aria-label="Quick deadline presets">
+                  <button type="button" class="chip-btn" data-preset-months="6">6 Months</button>
+                  <button type="button" class="chip-btn" data-preset-months="12">1 Year</button>
+                  <button type="button" class="chip-btn" data-preset-months="24">2 Years</button>
+                  <button type="button" class="chip-btn" data-preset-months="36">3 Years</button>
+                  <button type="button" class="chip-btn" data-preset-months="60">5 Years</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="deadlineScopeSelect">Scope</label>
+                <select id="deadlineScopeSelect">
+                  <option value="remaining">Remaining Quran (6,236 minus memorized)</option>
+                  <option value="full">Entire Quran (all 6,236 ayahs)</option>
+                  <option value="juz30">Juz 'Amma (564 ayahs)</option>
+                  <option value="last3">Last 3 Juz (950 ayahs)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label for="deadlineDaysRange">Study Days per Week</label>
+                  <strong id="deadlineDaysVal">7 days/week</strong>
+                </div>
+                <input type="range" id="deadlineDaysRange" min="3" max="7" value="7" />
+              </div>
+
+              <button class="btn-primary-sm full-width" id="applyDeadlineGoalBtn" disabled>Apply as My Daily Goal</button>
+            </div>
+
+            <div class="card deadline-result" id="deadlineResultCard">
+              <div class="deadline-empty" id="deadlineEmptyState">
+                <div class="deadline-empty-icon" aria-hidden="true">📅</div>
+                <h3>Choose your target date</h3>
+                <p>Type a due date or pick a quick preset on the left to see your daily ayah target.</p>
+              </div>
+
+              <div id="deadlineOutput" hidden>
+                <div class="deadline-top-row">
+                  <span class="card-kicker">Required Daily Pace</span>
+                  <span class="pace-badge" id="deadlinePaceBadge">Steady</span>
+                </div>
+
+                <div class="deadline-hero">
+                  <span class="deadline-big-num" id="deadlineAyahsPerDay">0</span>
+                  <span class="deadline-unit">ayahs / study day</span>
+                </div>
+                <div class="deadline-exact" id="deadlineExactNote"></div>
+
+                <div class="deadline-stats-grid">
+                  <div class="deadline-stat">
+                    <span class="deadline-stat-label">Days Left</span>
+                    <strong id="deadlineDaysLeft">0</strong>
+                  </div>
+                  <div class="deadline-stat">
+                    <span class="deadline-stat-label">Study Days</span>
+                    <strong id="deadlineStudyDays">0</strong>
+                  </div>
+                  <div class="deadline-stat">
+                    <span class="deadline-stat-label">Ayahs Left</span>
+                    <strong id="deadlineAyahsLeft">0</strong>
+                  </div>
+                  <div class="deadline-stat">
+                    <span class="deadline-stat-label">Pages / Day</span>
+                    <strong id="deadlinePagesPerDay">0</strong>
+                  </div>
+                  <div class="deadline-stat">
+                    <span class="deadline-stat-label">Lines / Day</span>
+                    <strong id="deadlineLinesPerDay">0</strong>
+                  </div>
+                  <div class="deadline-stat">
+                    <span class="deadline-stat-label">Est. Daily Time</span>
+                    <strong id="deadlineDailyMins">0m</strong>
+                  </div>
+                </div>
+
+                <div class="deadline-warning" id="deadlineWarning" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card section-card" id="deadlineMilestonesCard" hidden style="margin-top: 20px;">
+            <div class="section-card-head">
+              <h2>Milestone Checkpoints</h2>
+              <span class="muted-text" id="deadlineMilestoneSub">Stay steady from start to Khatam</span>
+            </div>
+            <div class="milestone-grid" id="deadlineMilestones"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: BOOKMARKS & NOTES -->
+      <section class="view" id="view-bookmarks" aria-label="Bookmarks and Notes">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Review Notes</div>
+              <h1 class="page-title">Bookmarks & Notes</h1>
+              <p class="page-subtitle">Keep track of similar verses (mutashabihat), tajweed cues, and ayahs that need extra care.</p>
+            </div>
+          </div>
+
+          <div class="filter-bar mb-20">
+            <input type="search" id="bookmarkSearch" placeholder="Search notes or surah…" />
+            <div class="segmented-control sm" id="bookmarkTagFilter">
+              <button class="seg-btn active" data-tag="all">All</button>
+              <button class="seg-btn" data-tag="mutashabihat">Mutashabihat</button>
+              <button class="seg-btn" data-tag="tajweed">Tajweed</button>
+              <button class="seg-btn" data-tag="tricky">Hard Ayah</button>
+              <button class="seg-btn" data-tag="reflection">Reflection</button>
+            </div>
+          </div>
+
+          <div class="bookmarks-list" id="bookmarksList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: ADMIN DASHBOARD (OWNER ONLY, ENFORCED BY FIRESTORE RULES) -->
+      <section class="view" id="view-admin" aria-label="Admin Dashboard">
+        <div class="page-container">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Owner Control Panel</div>
+              <h1 class="page-title">Admin · Users & Progress</h1>
+              <p class="page-subtitle">View everyone who has signed in and synced their Hifz progress. Access is enforced server-side by <code>firestore.rules</code>.</p>
+            </div>
+            <div class="coach-header-actions">
+              <button type="button" class="btn-outline-sm" id="adminRefreshBtn">Refresh</button>
+              <button type="button" class="btn-primary-sm" id="adminExportCsvBtn">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="admin-security-banner" id="adminStatusBanner">
+            🔒 Protected by verified Google sign-in + Cloud Firestore Security Rules. Private notes & Gemini API keys are never exposed here.
+          </div>
+
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Total Users</span>
+              <div class="kpi-value" id="adminTotalUsers">0</div>
+              <div class="kpi-sub">signed-in learners</div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Active (7 Days)</span>
+              <div class="kpi-value" id="adminActiveUsers">0</div>
+              <div class="kpi-sub">recent learners</div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Ayahs Memorized</span>
+              <div class="kpi-value" id="adminTotalAyahs">0</div>
+              <div class="kpi-sub">across all users</div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Avg Progress</span>
+              <div class="kpi-value" id="adminAvgPct">0%</div>
+              <div class="kpi-sub">of 6,236 ayahs</div>
+            </div>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-card-head wrap">
+              <h2>All Users</h2>
+              <div class="filter-bar">
+                <input type="search" id="adminSearchInput" placeholder="Search name or email…" aria-label="Search users" />
+                <select id="adminSortSelect" aria-label="Sort users">
+                  <option value="recent">Most Recently Active</option>
+                  <option value="ayahs">Most Ayahs Memorized</option>
+                  <option value="surahs">Most Surahs Completed</option>
+                  <option value="streak">Longest Streak</option>
+                </select>
+              </div>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Learner</th>
+                    <th>Finished</th>
+                    <th>Progress</th>
+                    <th>Order / Current</th>
+                    <th>Streak</th>
+                    <th>Time</th>
+                    <th>Due Date</th>
+                    <th>Last Active</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersBody">
+                  <tr><td colspan="8" class="empty-state">Sign in as admin to load user metrics.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- DOCKED AUDIO RECITATION PLAYER -->
+  <footer class="audio-player" id="audioPlayer" aria-label="Quran Audio Player">
+    <audio id="quranAudio" preload="none"></audio>
+    <div class="player-info">
+      <div class="player-title-row">
+        <strong id="playerSurahLabel">Al-Faatiha</strong>
+        <span class="player-ayah-pill" id="playerAyahLabel">Ayah 1</span>
+      </div>
+      <div class="player-sub" id="playerStatus">Ready to recite</div>
+    </div>
+
+    <div class="player-center">
+      <div class="player-buttons">
+        <button class="player-icon-btn" id="playerPrevBtn" title="Previous ayah (P)" aria-label="Previous ayah">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><rect x="5" y="4" width="2.5" height="16" rx="1"/></svg>
+        </button>
+        <button class="player-play-btn" id="playerPlayBtn" title="Play / Pause (Space)" aria-label="Play or pause recitation">
+          <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        </button>
+        <button class="player-icon-btn" id="playerNextBtn" title="Next ayah (N)" aria-label="Next ayah">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="16.5" y="4" width="2.5" height="16" rx="1"/></svg>
+        </button>
+      </div>
+      <div class="player-progress-bar" id="playerProgressTrack">
+        <div class="player-progress-fill" id="playerProgressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="player-controls">
+      <select id="reciterSelect" class="player-select" title="Choose reciter" aria-label="Reciter"></select>
+      <select id="ayahRepeatSelect" class="player-select compact" title="Repeat each ayah" aria-label="Repeat each ayah">
+        <option value="1">Ayah 1×</option>
+        <option value="3">Ayah 3×</option>
+        <option value="5">Ayah 5×</option>
+        <option value="10">Ayah 10×</option>
+        <option value="0">Ayah ∞</option>
+      </select>
+      <select id="rangeRepeatSelect" class="player-select compact" title="Repeat full range" aria-label="Repeat range">
+        <option value="1">Range 1×</option>
+        <option value="3">Range 3×</option>
+        <option value="5">Range 5×</option>
+        <option value="0">Range ∞</option>
+      </select>
+      <select id="pauseSelect" class="player-select compact" title="Pause between ayahs to recite back" aria-label="Pause between ayahs">
+        <option value="0">0s gap</option>
+        <option value="2">2s gap</option>
+        <option value="4">4s gap</option>
+        <option value="6">6s gap</option>
+      </select>
+      <select id="speedSelect" class="player-select compact" title="Playback speed" aria-label="Playback speed">
+        <option value="0.75">0.75×</option>
+        <option value="0.9">0.9×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.25">1.25×</option>
+      </select>
+    </div>
+  </footer>
+
+  <!-- FIRST-RUN ONBOARDING: TICK FINISHED SURAHS -->
+  <div class="onboarding-backdrop" id="onboardingOverlay" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle" hidden>
+    <div class="onboarding-modal">
+      <div class="onboarding-head">
+        <div class="onboarding-brand">
+          <span class="brand-mark-lg" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <rect x="7" y="7" width="18" height="18" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="7" y="7" width="18" height="18" rx="1.5" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="16" cy="16" r="3.2" fill="var(--gold)"/>
+            </svg>
+          </span>
+          <div>
+            <div class="eyebrow" style="margin-bottom:2px">Welcome to NoorHifz · نور الحفظ</div>
+            <h1 id="onboardingTitle">Which surahs have you already finished?</h1>
+          </div>
+        </div>
+        <p class="onboarding-sub">Tick every surah you have already memorized. We'll save them to your progress map and start your Hifz right from the next unfinished surah.</p>
+      </div>
+
+      <div class="onboarding-toolbar">
+        <input type="search" id="onboardingSearch" placeholder="Search surah by name, meaning, or number…" aria-label="Search surahs" />
+        <div class="segmented-control sm" id="onboardingFilter">
+          <button type="button" class="seg-btn active" data-ob-filter="all">All (114)</button>
+          <button type="button" class="seg-btn" data-ob-filter="juz30">Juz 'Amma</button>
+          <button type="button" class="seg-btn" data-ob-filter="last3">Last 3 Juz</button>
+          <button type="button" class="seg-btn" data-ob-filter="selected">Selected</button>
+        </div>
+        <div class="onboarding-bulk">
+          <button type="button" class="btn-outline-sm" id="obSelectJuz30Btn">Tick Juz 'Amma</button>
+          <button type="button" class="btn-outline-sm" id="obSelectVisibleBtn">Tick All Shown</button>
+          <button type="button" class="btn-danger-ghost" id="obClearAllBtn">Clear All</button>
+        </div>
+      </div>
+
+      <div class="onboarding-grid" id="onboardingSurahGrid" aria-label="Select finished surahs"></div>
+
+      <div class="onboarding-foot">
+        <div class="onboarding-summary">
+          <div>
+            <strong id="obSelectedCount">0 surahs</strong>
+            <span class="muted-text"> · <span id="obSelectedAyahs">0</span> / 6,236 ayahs</span>
+          </div>
+          <div class="onboarding-start-row">
+            <div class="segmented-control sm" id="obDirectionToggle" role="group" aria-label="Learning order">
+              <button type="button" class="seg-btn active" data-ob-dir="asc" title="Learn from Surah 1 forward">Front (1 → 114)</button>
+              <button type="button" class="seg-btn" data-ob-dir="desc" title="Learn from Surah 114 backward">Back (114 → 1)</button>
+            </div>
+            <label class="ob-start-picker">
+              <span>Start from</span>
+              <select id="obStartSurahSelect" aria-label="Surah to start from"></select>
+            </label>
+          </div>
+        </div>
+        <div class="onboarding-actions">
+          <button type="button" class="btn-subtle" id="obSkipBtn">Skip for now</button>
+          <button type="button" class="btn-primary-sm" id="obSaveStartBtn">Save & Start Learning →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SURAH PICKER -->
+  <div class="modal-backdrop" id="surahModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="surahModalTitle">
+      <div class="modal-head">
+        <h2 id="surahModalTitle">Choose a Surah</h2>
+        <button class="icon-btn" data-close="surahModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-toolbar">
+        <input type="search" id="surahSearchInput" placeholder="Search by name, meaning, or number…" autofocus />
+        <div class="segmented-control sm" id="surahTypeFilter">
+          <button class="seg-btn active" data-type="all">All (114)</button>
+          <button class="seg-btn" data-type="Meccan">Meccan</button>
+          <button class="seg-btn" data-type="Medinan">Medinan</button>
+          <button class="seg-btn" data-type="juz30">Juz 'Amma</button>
+        </div>
+      </div>
+      <div class="surah-picker-grid" id="surahPickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: BOOKMARK / NOTE EDITOR -->
+  <div class="modal-backdrop" id="noteModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+      <div class="modal-head">
+        <h2 id="noteModalTitle">Bookmark & Note</h2>
+        <button class="icon-btn" data-close="noteModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="note-preview" id="noteAyahPreview"></div>
+        <div class="field-group">
+          <label for="noteTagSelect">Category</label>
+          <select id="noteTagSelect">
+            <option value="tricky">Hard Ayah</option>
+            <option value="mutashabihat">Mutashabihat (Similar Verse)</option>
+            <option value="tajweed">Tajweed Reminder</option>
+            <option value="reflection">Reflection / Meaning</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="noteTextInput">Personal Note</label>
+          <textarea id="noteTextInput" rows="4" placeholder="e.g., Remember the ending is Al-Hakim, not Al-Alim…"></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-danger-ghost" id="deleteNoteBtn" hidden>Remove Bookmark</button>
+        <div class="spacer"></div>
+        <button class="btn-subtle" data-close="noteModal">Cancel</button>
+        <button class="btn-primary-sm" id="saveNoteBtn">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD DAILY PLAN ITEM -->
+  <div class="modal-backdrop" id="planModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="planModalTitle">
+      <div class="modal-head">
+        <h2 id="planModalTitle">Add Daily Plan Item</h2>
+        <button class="icon-btn" data-close="planModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="planTierSelect">Tier</label>
+          <select id="planTierSelect">
+            <option value="sabaq">Sabaq (New Lesson)</option>
+            <option value="sabqi">Sabqi (Recent Revision)</option>
+            <option value="manzil">Manzil (Old Revision)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="planSurahSelect">Surah</label>
+          <select id="planSurahSelect"></select>
+        </div>
+        <div class="two-col">
+          <div class="field-group">
+            <label for="planFromInput">From Ayah</label>
+            <input type="number" id="planFromInput" min="1" value="1" />
+          </div>
+          <div class="field-group">
+            <label for="planToInput">To Ayah</label>
+            <input type="number" id="planToInput" min="1" value="7" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="planNoteInput">Focus Note (optional)</label>
+          <input type="text" id="planNoteInput" placeholder="e.g., Recite aloud without looking" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-subtle" data-close="planModal">Cancel</button>
+        <button class="btn-primary-sm" id="savePlanBtn">Add to Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS / BACKUP / SHORTCUTS -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-head">
+        <h2 id="settingsModalTitle">Settings & Shortcuts</h2>
+        <button class="icon-btn" data-close="settingsModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-section">
+          <h3>Keyboard Shortcuts (Memorize Studio)</h3>
+          <div class="shortcut-list">
+            <div><kbd>Space</kbd><span>Play / pause recitation</span></div>
+            <div><kbd>N</kbd> / <kbd>P</kbd><span>Next / previous ayah</span></div>
+            <div><kbd>R</kbd><span>Reveal or hide active ayah</span></div>
+            <div><kbd>M</kbd><span>Toggle memorized on active ayah</span></div>
+            <div><kbd>+</kbd><span>Count a repetition (+1)</span></div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>Finished Surahs Setup</h3>
+          <p class="muted-text">Update which surahs you had already memorized before starting NoorHifz.</p>
+          <button class="btn-outline-sm" id="reopenOnboardingBtn" style="margin-top:8px;">Edit Finished Surahs</button>
+        </div>
+        <div class="settings-section">
+          <h3>Progress Backup</h3>
+          <p class="muted-text">All progress is saved automatically in your browser. Export a backup anytime.</p>
+          <div class="backup-actions">
+            <button class="btn-outline-sm" id="exportDataBtn">Export JSON Backup</button>
+            <label class="btn-outline-sm file-btn">
+              Import Backup
+              <input type="file" id="importDataInput" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>Ownership & Legal</h3>
+          <p class="muted-text">© 2026 NoorHifz. View copyright, ownership, privacy details, and Quran source attributions.</p>
+          <button type="button" class="btn-outline-sm" id="settingsLegalBtn" style="margin-top:8px;">Copyright & Attribution</button>
+        </div>
+        <div class="settings-section danger-zone">
+          <h3>Reset Data</h3>
+          <button class="btn-danger-ghost" id="resetAllBtn">Reset All Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GOOGLE SIGN-IN & CLOUD SYNC -->
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-head">
+        <h2 id="authModalTitle">Google Account & Cloud Sync</h2>
+        <button class="icon-btn" data-close="authModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Signed-in State -->
+        <div id="authSignedInView" hidden>
+          <div class="auth-profile-card">
+            <img class="auth-profile-avatar" id="authProfileAvatar" alt="Profile picture" />
+            <div class="auth-profile-info">
+              <strong id="authProfileName">—</strong>
+              <span id="authProfileEmail">—</span>
+            </div>
+          </div>
+          <div class="auth-sync-box">
+            <div>
+              <span class="card-kicker">Cloud Sync Status</span>
+              <div id="authSyncDetail" style="font-size:13px;font-weight:600;margin-top:2px;">Synced with Firestore</div>
+            </div>
+            <button class="btn-outline-sm" id="syncNowBtn">Sync Now</button>
+          </div>
+          <div class="modal-actions-row">
+            <button class="btn-danger-ghost" id="signOutBtn">Sign Out</button>
+          </div>
+        </div>
+
+        <!-- Signed-out / Setup State -->
+        <div id="authSignedOutView">
+          <p class="auth-intro">Sign in with Google to back up your memorized ayahs, streaks, bookmarks, daily plans, and due date across all your devices using Firebase Auth & Cloud Firestore.</p>
+
+          <button class="btn-google-primary" id="googleSignInBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <div class="auth-status-msg" id="authErrorMsg" hidden></div>
+
+          <details class="auth-setup-details" id="authSetupDetails">
+            <summary>One-time setup: Connect your Firebase project</summary>
+            <div class="auth-setup-body">
+              <ol class="setup-steps">
+                <li>Create a free project at <strong>console.firebase.google.com</strong>.</li>
+                <li>Enable <strong>Authentication → Google</strong> (add <code>localhost</code> under Authorized Domains) and create a <strong>Cloud Firestore</strong> database.</li>
+                <li>Copy your Web App's <code>firebaseConfig</code> JSON and paste it below (or into <code>firebase-config.js</code>).</li>
+              </ol>
+              <textarea id="firebaseConfigInput" rows="6" placeholder='{
+  "apiKey": "...",
+  "authDomain": "your-app.firebaseapp.com",
+  "projectId": "your-app",
+  "storageBucket": "your-app.appspot.com",
+  "messagingSenderId": "...",
+  "appId": "..."
+}'></textarea>
+              <div class="auth-config-actions">
+                <button class="btn-primary-sm" id="saveFirebaseConfigBtn">Save & Connect</button>
+                <button class="btn-subtle" id="clearFirebaseConfigBtn">Clear Config</button>
+              </div>
+              <p class="muted-text" style="margin:6px 0 0;">Recommended Firestore rule: allow read/write only when <code>request.auth.uid == userId</code> on <code>/users/{userId}/{doc=**}</code>. Until connected, all progress continues saving safely in your browser.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: COPYRIGHT, OWNERSHIP & ATTRIBUTION -->
+  <div class="modal-backdrop" id="legalModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+      <div class="modal-head">
+        <h2 id="legalModalTitle">Copyright, Ownership & Attribution</h2>
+        <button class="icon-btn" data-close="legalModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body legal-body">
+        <div class="legal-banner">
+          <strong>© 2026 NoorHifz · All Rights Reserved</strong>
+          <span>Original Application, Interface & Workflow Ownership Notice</span>
+        </div>
+
+        <section class="legal-section">
+          <h3>1. Software & Brand Ownership</h3>
+          <p>The original source code, visual design, interface layout, branding, and custom workflows of <strong>NoorHifz (نور الحفظ)</strong> — including the guided 4-step Sabaq Coach flow, direction-aware Due Date milestone engine, and Sabaq/Sabqi/Manzil tracker — are protected under copyright law and remain the exclusive property of the NoorHifz owner.</p>
+          <p>Unauthorized copying, cloning, redistribution, sublicensing, or commercial resale of this application's code, design, or brand assets without written permission is prohibited.</p>
+        </section>
+
+        <section class="legal-section">
+          <h3>2. Holy Quran & Third-Party Attributions</h3>
+          <p><strong>The text of the Holy Quran is the revealed Word of Allah</strong> and is <em>not</em> claimed as private property or copyrighted by NoorHifz. NoorHifz gratefully relies on the following sources:</p>
+          <ul class="legal-list">
+            <li><strong>Quran Text, Translations & Metadata:</strong> Uthmani script, Sahih International English translation, transliteration, and Surah/Juz metadata via the <strong>AlQuran.cloud API</strong>.</li>
+            <li><strong>Audio Recitations:</strong> Per-ayah recitations by Al-Husary, Alafasy, Abdul Basit, Al-Minshawi, Ash-Shaatree, and Maher Al Muaiqly streamed via the <strong>Islamic Network CDN</strong>.</li>
+            <li><strong>Typography:</strong> <code>Amiri Quran</code>, <code>Amiri</code>, <code>Fraunces</code>, and <code>Inter</code> via Google Fonts.</li>
+            <li><strong>Optional Services:</strong> Google Sign-In & Cloud Firestore (Firebase) and Gemini API (when connected by a user with their own key).</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h3>3. Privacy & Data Safety Summary</h3>
+          <ul class="legal-list">
+            <li>By default, your progress stays 100% locally inside your own browser (<code>localStorage</code>).</li>
+            <li>With optional Google Sign-In configured, your progress is isolated to your own verified Firebase UID via server-side <code>firestore.rules</code>.</li>
+            <li>If you connect a Gemini API key in Sabaq Coach, it is stored solely in your own browser and never uploaded to the database or visible to admins.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h3>4. Study Disclaimer</h3>
+          <p>NoorHifz and its optional AI helper are memorization study aids only. Always verify exact tajweed, pronunciation (<em>makharij</em>), and religious rulings with a qualified Quran teacher or scholar.</p>
+        </section>
+      </div>
+      <div class="modal-foot">
+        <div class="spacer"></div>
+        <button class="btn-primary-sm" data-close="legalModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
