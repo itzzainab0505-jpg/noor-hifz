@@ -1,39 +1,42 @@
 /* ============================================================
-   NoorHifz · نور الحفظ — Serene Parchment & Emerald Design System
+   NoorHifz · نور الحفظ — Classical Arabic & Andalusian Design System
    ============================================================ */
 
 :root {
-  --bg: #F6F2E9;
-  --bg-subtle: #EFEAE0;
-  --surface: #FFFEFA;
+  --bg: #F9F5EE;
+  --bg-subtle: #F0E9DC;
+  --surface: #FFFEFC;
   --surface-elevated: #FFFFFF;
-  --surface-soft: #FAF7F1;
-  --border: #E6DFD1;
-  --border-strong: #D5CCB9;
+  --surface-soft: #FBF8F3;
+  --border: #E7DEC9;
+  --border-strong: #D5C8AC;
 
-  --ink: #1D2320;
-  --ink-secondary: #535C56;
-  --ink-muted: #7C847E;
+  --ink: #1D252A;
+  --ink-secondary: #4D5B63;
+  --ink-muted: #78868E;
 
-  --primary: #1B4D3E;
-  --primary-hover: #153D31;
-  --primary-soft: rgba(27, 77, 62, 0.08);
-  --primary-soft-2: rgba(27, 77, 62, 0.14);
+  /* Classical Damascus / Fez Lapis-Teal */
+  --primary: #144B5E;
+  --primary-hover: #0E3A49;
+  --primary-soft: rgba(20, 75, 94, 0.08);
+  --primary-soft-2: rgba(20, 75, 94, 0.14);
 
-  --gold: #B38B40;
-  --gold-soft: rgba(179, 139, 64, 0.12);
-  --gold-border: rgba(179, 139, 64, 0.35);
+  /* Desert Brass Gold */
+  --gold: #C09142;
+  --gold-soft: rgba(192, 145, 66, 0.13);
+  --gold-border: rgba(192, 145, 66, 0.36);
 
-  --sabaq: #1B4D3E;
-  --sabqi: #A67B2E;
-  --manzil: #355C7D;
+  /* Arabic 3-Tier Hifz Palette: Lapis, Brass, Terracotta */
+  --sabaq: #144B5E;
+  --sabqi: #C09142;
+  --manzil: #8E4A36;
 
-  --danger: #B43E3E;
-  --danger-soft: rgba(180, 62, 62, 0.09);
+  --danger: #A63A3A;
+  --danger-soft: rgba(166, 58, 58, 0.09);
 
-  --shadow-sm: 0 1px 2px rgba(24, 30, 26, 0.04);
-  --shadow-md: 0 6px 20px rgba(24, 30, 26, 0.06);
-  --shadow-lg: 0 18px 44px rgba(24, 30, 26, 0.12);
+  --shadow-sm: 0 1px 2px rgba(20, 35, 42, 0.04);
+  --shadow-md: 0 6px 20px rgba(20, 35, 42, 0.06);
+  --shadow-lg: 0 18px 44px rgba(20, 35, 42, 0.12);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -43,43 +46,45 @@
   --player-h: 76px;
   --arabic-size: 34px;
 
-  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'Tajawal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Fraunces', Georgia, serif;
   --font-arabic: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+  --font-arabic-ui: 'Tajawal', 'Amiri', sans-serif;
 }
 
 [data-theme="dark"] {
-  --bg: #0E1613;
-  --bg-subtle: #141F1B;
-  --surface: #15211D;
-  --surface-elevated: #1A2823;
-  --surface-soft: #121D19;
-  --border: #24352E;
-  --border-strong: #32473E;
+  --bg: #0C1419;
+  --bg-subtle: #121E26;
+  --surface: #131F27;
+  --surface-elevated: #182731;
+  --surface-soft: #101A21;
+  --border: #223542;
+  --border-strong: #2E4656;
 
-  --ink: #EDE7DA;
-  --ink-secondary: #B2BDB6;
-  --ink-muted: #7F8E86;
+  --ink: #F1EBDF;
+  --ink-secondary: #B1C0C9;
+  --ink-muted: #7C909C;
 
-  --primary: #5EB091;
-  --primary-hover: #71C0A2;
-  --primary-soft: rgba(94, 176, 145, 0.12);
-  --primary-soft-2: rgba(94, 176, 145, 0.2);
+  /* Oasis Cerulean & Lantern Brass */
+  --primary: #63B0C8;
+  --primary-hover: #79C0D6;
+  --primary-soft: rgba(99, 176, 200, 0.13);
+  --primary-soft-2: rgba(99, 176, 200, 0.22);
 
-  --gold: #D6B269;
-  --gold-soft: rgba(214, 178, 105, 0.13);
-  --gold-border: rgba(214, 178, 105, 0.34);
+  --gold: #D9B66D;
+  --gold-soft: rgba(217, 182, 109, 0.14);
+  --gold-border: rgba(217, 182, 109, 0.36);
 
-  --sabaq: #5EB091;
-  --sabqi: #D6B269;
-  --manzil: #7AA7C9;
+  --sabaq: #63B0C8;
+  --sabqi: #D9B66D;
+  --manzil: #D68A72;
 
   --danger: #E07A7A;
   --danger-soft: rgba(224, 122, 122, 0.14);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.52);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.56);
 }
 
 *, *::before, *::after {
@@ -89,7 +94,10 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--gold) 12%, transparent) 1px, transparent 0);
+  background-size: 28px 28px;
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 14px;
@@ -193,10 +201,11 @@ button {
 }
 
 .brand-arabic {
-  font-family: var(--font-arabic);
-  font-size: 14px;
+  font-family: var(--font-arabic-ui);
+  font-size: 13.5px;
+  font-weight: 700;
   color: var(--gold);
-  line-height: 1.3;
+  line-height: 1.25;
   margin-top: 2px;
 }
 
@@ -242,7 +251,7 @@ button {
 }
 
 [data-theme="dark"] .nav-badge {
-  color: #0E1613;
+  color: #0C1419;
 }
 
 .nav-badge.muted {
@@ -465,7 +474,7 @@ button {
 }
 
 [data-theme="dark"] .btn-primary-sm {
-  color: #0E1613;
+  color: #0C1419;
 }
 
 .btn-primary-sm:hover {
@@ -727,7 +736,7 @@ input[type="range"] {
 
 .hub-icon.emerald { background: var(--primary-soft); color: var(--primary); }
 .hub-icon.gold { background: var(--gold-soft); color: var(--gold); }
-.hub-icon.blue { background: rgba(53, 92, 125, 0.11); color: var(--manzil); }
+.hub-icon.blue { background: rgba(142, 74, 54, 0.11); color: var(--manzil); }
 
 .hub-body {
   min-width: 0;
@@ -942,7 +951,7 @@ input[type="range"] {
 }
 
 [data-theme="dark"] .quick-chip.active {
-  color: #0E1613;
+  color: #0C1419;
 }
 
 .mushaf-container {
@@ -1203,7 +1212,7 @@ input[type="range"] {
 }
 
 [data-theme="dark"] .ayah-action-btn.check-btn.checked {
-  color: #0E1613;
+  color: #0C1419;
 }
 
 .ayah-arabic {
@@ -1445,8 +1454,9 @@ input[type="range"] {
 }
 
 .ssm-arabic {
-  font-family: var(--font-arabic);
-  font-size: 18px;
+  font-family: var(--font-arabic-ui);
+  font-size: 16px;
+  font-weight: 700;
   color: var(--gold);
 }
 
@@ -1502,7 +1512,7 @@ input[type="range"] {
 }
 
 [data-theme="dark"] .plan-checkbox.checked {
-  color: #0E1613;
+  color: #0C1419;
 }
 
 .plan-item-title {
@@ -2261,7 +2271,7 @@ input[type="range"] {
 }
 
 [data-theme="dark"] .queue-pill.active {
-  color: #0E1613;
+  color: #0C1419;
 }
 
 .queue-pill.done {
@@ -2321,7 +2331,7 @@ input[type="range"] {
 }
 
 [data-theme="dark"] .coach-step.active .coach-step-num {
-  color: #0E1613;
+  color: #0C1419;
 }
 
 .coach-step.completed {
@@ -2629,7 +2639,7 @@ input[type="range"] {
 }
 
 [data-theme="dark"] .ai-msg.user {
-  color: #0E1613;
+  color: #0C1419;
 }
 
 .ai-msg.assistant {
@@ -3153,7 +3163,7 @@ input[type="range"] {
 }
 
 [data-theme="dark"] .player-play-btn {
-  color: #0E1613;
+  color: #0C1419;
 }
 
 .player-play-btn:hover {
@@ -3321,7 +3331,7 @@ input[type="range"] {
 }
 
 [data-theme="dark"] .ob-check {
-  color: #0E1613;
+  color: #0C1419;
 }
 
 .ob-surah-card.checked .ob-check {
