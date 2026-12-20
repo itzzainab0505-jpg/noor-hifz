@@ -5,6 +5,11 @@
   const STORAGE_KEY = 'noor_hifz_state_v1';
   const API_BASE = 'https://api.alquran.cloud/v1';
 
+  // Feature flags — flip SHOW_MEMORIZE_TAB to true to re-enable the full Memorize Studio tab
+  const FEATURE_FLAGS = {
+    SHOW_MEMORIZE_TAB: false
+  };
+
   // Popular quick-access Hifz Surahs
   const QUICK_SURAHS = [
     { n: 1, label: 'Al-Fatiha' },
@@ -283,7 +288,7 @@
   const surahAudioCache = {}; // key `${surah}:${reciter}` => array of mp3 urls indexed by ayah-1
   const revealedAyahs = new Set();
   let activeAyah = state.rangeFrom;
-  let activeView = 'memorize';
+  let activeView = FEATURE_FLAGS.SHOW_MEMORIZE_TAB ? 'memorize' : 'home';
   let currentEditingNote = null;
 
   // Audio playback runtime
@@ -397,7 +402,24 @@
   // ============================================================
   // Navigation
   // ============================================================
+  function applyFeatureFlags() {
+    const showMem = !!FEATURE_FLAGS.SHOW_MEMORIZE_TAB;
+    const memNav = document.getElementById('memorizeNavBtn');
+    const heroBtn = document.getElementById('homeMemorizeHeroBtn');
+    const hubMem = document.getElementById('homeMemorizeHubCard');
+    const hubPlanner = document.getElementById('homePlannerHubCard');
+    const coachStudioBtn = document.getElementById('sabaqOpenStudioBtn');
+    if (memNav) memNav.hidden = !showMem;
+    if (heroBtn) heroBtn.hidden = !showMem;
+    if (hubMem) hubMem.hidden = !showMem;
+    if (hubPlanner) hubPlanner.hidden = showMem;
+    if (coachStudioBtn) coachStudioBtn.hidden = !showMem;
+  }
+
   function switchView(viewName) {
+    if (viewName === 'memorize' && !FEATURE_FLAGS.SHOW_MEMORIZE_TAB) {
+      viewName = 'home';
+    }
     activeView = viewName;
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.view === viewName);
@@ -713,11 +735,25 @@
   function selectSurah(surahNum, from = null, to = null) {
     stopAudio();
     const s = getSurah(surahNum);
+    const startAyah = from ? Math.max(1, Math.min(from, s.ayahs)) : 1;
     state.currentSurah = s.n;
-    state.rangeFrom = from ? Math.max(1, Math.min(from, s.ayahs)) : 1;
+    state.rangeFrom = startAyah;
     state.rangeTo = to ? Math.max(state.rangeFrom, Math.min(to, s.ayahs)) : s.ayahs;
     activeAyah = state.rangeFrom;
     revealedAyahs.clear();
+
+    if (!FEATURE_FLAGS.SHOW_MEMORIZE_TAB) {
+      state.sabaqCoach = { ...state.sabaqCoach, surah: s.n, startAyah };
+      coachCurrentAyah = startAyah;
+      coachStep = 1;
+      coachRecallRevealed = false;
+      coachHintVisible = false;
+      saveState();
+      switchView('sabaq');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     saveState();
     switchView('memorize');
     renderMemorizeStudio(true);
@@ -3467,7 +3503,7 @@
       if (obSelected.size === 114) {
         switchView('plan');
       } else {
-        switchView('memorize');
+        switchView(FEATURE_FLAGS.SHOW_MEMORIZE_TAB ? 'memorize' : 'home');
       }
       showToast(obSelected.size
         ? `Saved ${obSelected.size} finished surah${obSelected.size === 1 ? '' : 's'} — starting at ${nextSurah.n}. ${nextSurah.en}.`
@@ -3490,13 +3526,18 @@
   function init() {
     applyTheme();
     applyArabicSize();
+    applyFeatureFlags();
     initSelectors();
     wireEvents();
     updateSidebarStats();
     updateTimerUI();
     updateAuthUI();
     initFirebaseIfConfigured().catch(() => {});
-    renderMemorizeStudio(true);
+    if (FEATURE_FLAGS.SHOW_MEMORIZE_TAB) {
+      renderMemorizeStudio(true);
+    } else {
+      switchView('home');
+    }
     if (!state.onboardingComplete) {
       openOnboarding();
     }
